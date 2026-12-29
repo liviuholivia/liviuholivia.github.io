@@ -58,7 +58,7 @@ footer{text-align:center;padding:0 20px 34px;color:#7dd3fc}
 </div>
 <script>
 (function(){var pw=document.getElementById('pw'),res=document.getElementById('pwRes');
-function check(){var v=pw.value;if(!v){res.textContent='';return}var pool=0;if(/[a-z]/.test(v))pool+=26;if(/[A-Z]/.test(v))pool+=26;if(/[0-9]/.test(v))pool+=10;if(/[^A-Za-z0-9]/.test(v))pool+=33;var bits=v.length*Math.log2(pool||1);var label=bits<40?'חלשה מאוד':bits<60?'חלשה':bits<80?'בינונית':bits<100?'חזקה':'חזקה מאוד';var secs=Math.pow(2,bits)/1e10;var time=secs<60?'פחות מדקה':secs<3600?Math.round(secs/60)+' דקות':secs<86400?Math.round(secs/3600)+' שעות':secs<31557600?Math.round(secs/86400)+' ימים':secs<31557600*100?Math.round(secs/31557600)+' שנים':'קשה לפריצה';res.textContent='חוזק: '+label+' | זמן פריצה משוער: '+time}
+function check(){var v=pw.value;if(!v){res.textContent='';return}var pool=0;if(/[a-z]/.test(v))pool+=26;if(/[A-Z]/.test(v))pool+=26;if(/[0-9]/.test(v))pool+=10;if(/[^A-Za-z0-9]/.test(v))pool+=33;var bits=v.length*Math.log2(pool||1);var label=bits<60?'קל לפריצה':bits<90?'בינוני לפריצה':'קשה לפריצה';res.textContent='חוזק: '+label}
 pw.addEventListener('input',check);
 document.getElementById('genPw').addEventListener('click',function(){var chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%&*?';var out='';var arr=new Uint32Array(16);crypto.getRandomValues(arr);for(var i=0;i<16;i++)out+=chars[arr[i]%chars.length];document.getElementById('genRes').textContent=out;pw.value=out;check()});document.getElementById('copyPw').addEventListener('click',function(){var t=document.getElementById('genRes').textContent||pw.value;if(t)navigator.clipboard.writeText(t)});})();
 </script>
