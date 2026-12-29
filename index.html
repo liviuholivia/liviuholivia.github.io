@@ -46,6 +46,22 @@ footer{text-align:center;padding:0 20px 34px;color:#7dd3fc}
 <a class="tool" href="/cables-guide/">מדריך כבלים<small>כבלי רשת, סיבים, טלפוניה, Wi-Fi וסוויצ׳ים — עם תמונות</small></a>
 <a class="tool" href="/networks-guide/">מדריך רשתות<small>NAT, LAN/WAN, DHCP, DNS, VLAN, VPN — הסבר מפורט</small></a>
 </div>
+
+<h2>בודק סיסמאות</h2>
+<div class="tool" style="display:block;padding:18px;border:1px solid rgba(14,165,233,.55);border-radius:16px;background:rgba(14,165,233,.08)">
+<p style="margin-top:0;line-height:1.7">הקלד סיסמה ובדוק כמה היא חזקה וכמה זמן ייקח לפרוץ אותה. הבדיקה נעשית בדפדפן שלך בלבד — הסיסמה לא נשלחת לשום מקום.</p>
+<label for="pw">סיסמה לבדיקה</label><br>
+<input id="pw" type="text" autocomplete="off" style="width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #0ea5e9;background:#061226;color:#e6f4ff;font-size:1rem" placeholder="הקלד סיסמה">
+<div id="pwRes" aria-live="polite" style="min-height:1.6em"></div>
+<button id="genPw" type="button" style="margin-top:10px;padding:11px 18px;border-radius:10px;border:1px solid #0ea5e9;background:rgba(14,165,233,.18);color:#e6f4ff;cursor:pointer;font-size:1rem">הצע לי סיסמה חזקה</button>
+<div id="genRes" style="margin-top:10px;word-break:break-all" dir="ltr"></div>
+</div>
+<script>
+(function(){var pw=document.getElementById('pw'),res=document.getElementById('pwRes');
+function check(){var v=pw.value;if(!v){res.textContent='';return}var pool=0;if(/[a-z]/.test(v))pool+=26;if(/[A-Z]/.test(v))pool+=26;if(/[0-9]/.test(v))pool+=10;if(/[^A-Za-z0-9]/.test(v))pool+=33;var bits=v.length*Math.log2(pool||1);var label=bits<40?'חלשה מאוד':bits<60?'חלשה':bits<80?'בינונית':bits<100?'חזקה':'חזקה מאוד';var secs=Math.pow(2,bits)/1e10;var time=secs<60?'פחות מדקה':secs<3600?Math.round(secs/60)+' דקות':secs<86400?Math.round(secs/3600)+' שעות':secs<31557600?Math.round(secs/86400)+' ימים':secs<31557600*100?Math.round(secs/31557600)+' שנים':'מאות שנים ויותר';res.textContent='חוזק: '+label+' | זמן פריצה משוער: '+time}
+pw.addEventListener('input',check);
+document.getElementById('genPw').addEventListener('click',function(){var chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%&*?';var out='';var arr=new Uint32Array(16);crypto.getRandomValues(arr);for(var i=0;i<16;i++)out+=chars[arr[i]%chars.length];document.getElementById('genRes').textContent=out;pw.value=out;check()});})();
+</script>
 </main>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}</script></body>
 </html>
