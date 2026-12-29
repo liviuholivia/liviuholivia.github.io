@@ -4,27 +4,48 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Liviu Holivia — כלי רשת</title>
+<meta name="description" content="כלים מקצועיים לאנשי רשתות ותמיכה טכנית בעברית: מחשבון Subnet, מדריך פורטים, פקודות, OSI, כבלים ורשתות.">
 <style>
-body{margin:0;font-family:system-ui,Arial,sans-serif;background:radial-gradient(1000px 600px at 50% -10%,#0c2a52,#061226 60%);color:#e6f4ff;min-height:100vh;display:flex;align-items:center;justify-content:center}
-main{max-width:560px;width:92%;text-align:center;padding:40px 0}
-.credit{color:#7dd3fc;letter-spacing:.05em}
-h1{font-size:2.6rem;margin:.3em 0;background:linear-gradient(90deg,#7dd3fc,#38bdf8,#818cf8);-webkit-background-clip:text;background-clip:text;color:transparent}
-p{opacity:.85;line-height:1.7}
-a.tool{display:block;margin:18px 0;padding:26px;border:1px solid #0ea5e9;border-radius:18px;background:rgba(14,165,233,.08);color:#e6f4ff;text-decoration:none;font-size:1.3rem;font-weight:700}
-a.tool small{display:block;font-size:.95rem;font-weight:400;opacity:.8;margin-top:8px;line-height:1.6}
-a.tool{transition:transform .2s,background .2s,box-shadow .2s}a.tool:hover{background:rgba(14,165,233,.18);transform:translateY(-3px);box-shadow:0 12px 30px rgba(14,165,233,.25)}
-footer{margin-top:36px;color:#7dd3fc}
-:focus-visible{outline:3px solid #facc15;outline-offset:2px}</style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Arial,sans-serif;background:radial-gradient(1100px 650px at 50% -10%,#0c2a52,#061226 62%);color:#e6f4ff;min-height:100vh}
+header{max-width:980px;margin:auto;padding:34px 20px 8px;text-align:center}
+.credit{color:#7dd3fc;letter-spacing:.05em;font-size:.95rem}
+h1{font-size:2.7rem;margin:.25em 0;background:linear-gradient(90deg,#7dd3fc,#38bdf8,#818cf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{opacity:.88;line-height:1.7;max-width:640px;margin:auto}
+main{max-width:980px;margin:auto;padding:18px 20px 44px}
+h2{font-size:1.05rem;color:#7dd3fc;margin:26px 2px 12px;letter-spacing:.03em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.grid.small{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+a.tool{display:block;padding:18px;border:1px solid rgba(14,165,233,.55);border-radius:16px;background:rgba(14,165,233,.08);color:#e6f4ff;text-decoration:none;font-size:1.12rem;font-weight:700;transition:transform .2s,background .2s,box-shadow .2s}
+a.tool small{display:block;font-size:.92rem;font-weight:400;opacity:.84;margin-top:7px;line-height:1.6}
+a.tool:hover{background:rgba(14,165,233,.18);transform:translateY(-3px);box-shadow:0 12px 30px rgba(14,165,233,.25)}
+.ext{border-color:rgba(250,204,21,.45)}
+footer{text-align:center;padding:0 20px 34px;color:#7dd3fc}
+:focus-visible{outline:3px solid #facc15;outline-offset:2px}
+@media(max-width:560px){h1{font-size:2.2rem}.grid,.grid.small{grid-template-columns:1fr 1fr}a.tool{padding:14px;font-size:1rem}a.tool small{font-size:.85rem}}
+</style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#061226"></head>
 <body>
-<main>
+<header>
 <div class="credit" dir="ltr">Created by Liviu Holivia</div>
 <h1>כלי רשת</h1>
-
-<p>כלים מקצועיים לאנשי רשתות ותמיכה טכנית — בעברית ובחינם.</p>
-<a class="tool" href="/network-tools/">מחשבון Subnet<small>חישוב רשת, Broadcast, טווח כתובות ועוד — מכל כתובת IP ו-CIDR</small></a>
+<p class="sub">כלים מקצועיים לאנשי רשתות ותמיכה טכנית — בעברית ובחינם.</p>
+</header>
+<main>
+<h2>בדיקות אבטחה</h2>
+<div class="grid small">
+<a class="tool ext" href="https://support.threatintel.opentext.com/tools/url-ip-lookup.php" target="_blank" rel="noopener">בודק אתר/IP<small>BrightCloud בודק מוניטין של אתר/IP: קטגוריה וציון — ירוק תקין, אדום חשוד או חסום</small></a>
+<a class="tool ext" href="https://www.virustotal.com/" target="_blank" rel="noopener">VirusTotal<small>VirusTotal סורק אתר, IP או קובץ בעשרות מנועי אנטי-וירוס ומראה כמה סימנו כזדוני</small></a>
+</div>
+<h2>הכלים שלי</h2>
+<div class="grid">
+<a class="tool" href="/network-tools/">מחשבון Subnet<small>חישוב רשת, Broadcast, טווח כתובות וחלוקה לתתי-רשתות</small></a>
 <a class="tool" href="/ports-guide/">מדריך פורטים<small>כל 6,056 הפורטים הרשומים עם הסבר בעברית</small></a>
-
-<a class="tool" href="/commands-guide/">מדריך פקודות<small>Windows, Linux, Cisco ו-Check Point — כל פקודה עם קלט ופלט</small></a><a class="tool" href="/osi-guide/">מודל OSI<small>7 שכבות — פירמידה אינטראקטיבית עם הסבר מפורט</small></a><a class="tool" href="/cables-guide/">מדריך כבלים<small>כבלי רשת, סיבים, טלפוניה, Wi-Fi וסוויצ׳ים — עם תמונות והסבר מורחב</small></a><a class="tool" href="/networks-guide/">מדריך רשתות<small>NAT, LAN/WAN, DHCP, DNS, VLAN, VPN — הסבר מפורט בעברית</small></a><a class="tool" href="https://support.threatintel.opentext.com/tools/url-ip-lookup.php" target="_blank" rel="noopener">בודק אתר/IP<small>BrightCloud בודק מוניטין של אתר/IP: קטגוריה וציון — ירוק תקין, אדום חשוד או חסום</small></a><a class="tool" href="https://www.virustotal.com/" target="_blank" rel="noopener">VirusTotal<small>VirusTotal סורק אתר, IP או קובץ בעשרות מנועי אנטי-וירוס ומראה כמה סימנו כזדוני</small></a></main>
+<a class="tool" href="/commands-guide/">מדריך פקודות<small>Windows, Linux, Cisco ו-Check Point — כל פקודה עם קלט ופלט</small></a>
+<a class="tool" href="/osi-guide/">מודל OSI<small>7 שכבות — פירמידה אינטראקטיבית עם הסבר מפורט</small></a>
+<a class="tool" href="/cables-guide/">מדריך כבלים<small>כבלי רשת, סיבים, טלפוניה, Wi-Fi וסוויצ׳ים — עם תמונות</small></a>
+<a class="tool" href="/networks-guide/">מדריך רשתות<small>NAT, LAN/WAN, DHCP, DNS, VLAN, VPN — הסבר מפורט</small></a>
+</div>
+</main>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}</script></body>
 </html>
