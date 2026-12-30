@@ -28,7 +28,7 @@ footer{text-align:center;padding:0 20px 34px;color:#7dd3fc}
 <body><canvas id="netCanvas" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.65"></canvas>
 <header>
 <div class="credit" dir="ltr">Created by Liviu Holivia</div>
-<h1>כלי רשת</h1>
+<h1>כלי רשת</h1><button type="button" onclick="document.getElementById('a11yDlg').showModal()" style="margin:10px 0;padding:10px 16px;border-radius:10px;border:1px solid #0ea5e9;background:rgba(14,165,233,.18);color:#e6f4ff;cursor:pointer;font-size:1rem">הצהרת נגישות</button>
 <p class="sub">כלים לאנשי רשתות ותמיכה טכנית.</p>
 </header>
 <main> <div style="margin:10px 0 4px"><label for="siteSearch" style="display:block;margin:0 2px 8px;color:#7dd3fc;font-weight:700">חיפוש בכל הכלים</label><input id="siteSearch" type="search" placeholder="חיפוש בכל הכלים…" autocomplete="off" style="width:100%;padding:14px 16px;border:1px solid rgba(14,165,233,.55);border-radius:14px;background:rgba(2,32,71,.55);color:#e0f2fe;font-size:1rem"></div>
@@ -89,6 +89,7 @@ res.innerHTML='תקינה ✓<br>סוג: Class '+cls+'<br>'+type+(cidr!==null?'<
 document.getElementById('ipBtn').addEventListener('click',check);
 inp.addEventListener('input',check);})();
 </script>
+<dialog id="a11yDlg" style="max-width:640px;width:92%;border:1px solid #0ea5e9;border-radius:16px;background:#061226;color:#e6f4ff;padding:20px;line-height:1.8" aria-label="הצהרת נגישות">
 <h2>הצהרת נגישות</h2>
 <div class="tool" style="display:block;padding:18px;border:1px solid rgba(14,165,233,.55);border-radius:16px;background:rgba(14,165,233,.08);line-height:1.8">
 <p style="margin-top:0">אני, ליביו הוליביה, רואה חשיבות רבה במתן שירות שוויוני ונגיש לכלל הגולשים, ופועל להנגשת האתר כך שיתאפשר שימוש נוח גם לאנשים עם מוגבלות.</p>
@@ -98,6 +99,9 @@ inp.addEventListener('input',check);})();
 <p><strong>פנייה בנושא נגישות:</strong> נתקלת בבעיית נגישות או שיש לך הצעה לשיפור? אפשר לפנות אליי בדוא"ל: <a href="mailto:liviuholivia@gmail.com" style="color:#7dd3fc">liviuholivia@gmail.com</a> ואטפל בפנייה בהקדם.</p>
 <p style="margin-bottom:0"><strong>תאריך עדכון ההצהרה:</strong> 30 בדצמבר 2026</p>
 </div>
+
+<button type="button" onclick="document.getElementById('a11yDlg').close()" style="margin-top:14px;padding:11px 18px;border-radius:10px;border:1px solid #0ea5e9;background:rgba(14,165,233,.18);color:#e6f4ff;cursor:pointer;font-size:1rem">סגור</button>
+</dialog>
 </main>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}</script><script>
 const cv=document.getElementById('netCanvas'),ctx=cv.getContext('2d');let pts=[];
