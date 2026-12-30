@@ -51,10 +51,10 @@ footer{text-align:center;padding:0 20px 34px;color:#7dd3fc}
 <div class="tool" style="display:block;padding:18px;border:1px solid rgba(14,165,233,.55);border-radius:16px;background:rgba(14,165,233,.08)">
 <p style="margin-top:0;line-height:1.7">הקלד סיסמה ובדוק כמה היא חזקה. הבדיקה נעשית בדפדפן שלך בלבד — הסיסמאות לא נשמרות באתר ולא נשלחות לשום מקום.</p>
 <label for="pw">סיסמה לבדיקה</label><br>
-<input id="pw" type="text" autocomplete="off" style="width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #0ea5e9;background:#061226;color:#e6f4ff;font-size:1rem" placeholder="הקלד סיסמה">
+<input id="pw" type="text" autocomplete="off" style="width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #0ea5e9;background:#061226;color:#e6f4ff;font-size:1rem" placeholder="הקלד סיסמה" dir="ltr">
 <div id="pwRes" aria-live="polite" style="min-height:1.6em"></div>
 <button id="genPw" type="button" style="margin-top:10px;padding:11px 18px;border-radius:10px;border:1px solid #0ea5e9;background:rgba(14,165,233,.18);color:#e6f4ff;cursor:pointer;font-size:1rem">הצע לי סיסמה חזקה</button>
-<button id="copyPw" type="button" style="margin-top:10px;padding:11px 18px;border-radius:10px;border:1px solid #0ea5e9;background:rgba(14,165,233,.18);color:#e6f4ff;cursor:pointer;font-size:1rem">העתק סיסמה</button><div id="genRes" style="margin-top:10px;word-break:break-all" dir="ltr"></div>
+<button id="copyPw" type="button" style="margin-top:10px;padding:11px 18px;border-radius:10px;border:1px solid #0ea5e9;background:rgba(14,165,233,.18);color:#e6f4ff;cursor:pointer;font-size:1rem">העתק סיסמה</button><div id="genRes" style="margin-top:10px;word-break:break-all" dir="ltr" dir="ltr" style="direction:ltr;unicode-bidi:isolate"></div>
 </div>
 <script>
 (function(){var pw=document.getElementById('pw'),res=document.getElementById('pwRes');
@@ -71,6 +71,6 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function draw(){ctx.clearRect(0,0,cv.width,cv.height);pts.forEach(a=>{a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>cv.width)a.vx*=-1;if(a.y<0||a.y>cv.height)a.vy*=-1;ctx.fillStyle='#38bdf8';ctx.beginPath();ctx.arc(a.x,a.y,1.8,0,7);ctx.fill();pts.forEach(b=>{let d=Math.hypot(a.x-b.x,a.y-b.y);if(d<110){ctx.strokeStyle='rgba(56,189,248,'+(1-d/110)*.45+')';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}});});if(!reduce)requestAnimationFrame(draw);}
 draw();
 const si=document.getElementById('siteSearch');
-if(si){si.addEventListener('input',()=>{let q=si.value.trim().toLowerCase();document.querySelectorAll('.tool').forEach(el=>{el.style.display=!q||el.textContent.toLowerCase().includes(q)?'':'none';});});}
+if(si){si.addEventListener('input',()=>{let q=si.value.trim().toLowerCase();document.querySelectorAll('.tool').forEach(el=>{el.style.display=!q||el.textContent.toLowerCase().includes(q)?'':'none';});document.querySelectorAll('h2').forEach(hd=>{let n=hd.nextElementSibling,vis=false;while(n&&n.tagName!=='H2'){if(n.querySelector&&n.querySelector('.tool:not([style*="none"])'))vis=true;n=n.nextElementSibling;}hd.style.display=!q||vis?'':'none';});});}
 </script></body>
 </html>
