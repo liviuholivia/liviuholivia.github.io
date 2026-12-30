@@ -106,7 +106,7 @@ if(si){si.addEventListener('input',()=>{let q=si.value.trim().toLowerCase();docu
 <div id="chatMsgs" style="flex:1;overflow:auto;padding:12px;line-height:1.6" aria-live="polite"><p>שלום, שאל אותי על רשתות ועל כלי האתר.</p></div>
 <div style="display:flex;gap:8px;padding:10px;border-top:1px solid #164e63"><label for="chatIn" style="position:absolute;left:-9999px">שאלה</label><input id="chatIn" placeholder="כתוב שאלה..." style="flex:1;padding:10px;border-radius:10px;border:1px solid #164e63;background:#0a1f3a;color:#e6f4ff"><button id="chatSend" style="padding:10px 14px;border-radius:10px;border:1px solid #0ea5e9;background:rgba(14,165,233,.2);color:#e6f4ff;cursor:pointer">שלח</button></div></div>
 <script>
-const KEY="__GEMINI_KEY__";
+const KEY="AQ.Ab8RN6Jq81Pbq4AAuP7vcPJP9eRwNGE3Wqy6GkSf3_t1vytUww";
 const btn=document.getElementById('chatBtn'),box=document.getElementById('chatBox'),msgs=document.getElementById('chatMsgs'),inp=document.getElementById('chatIn');
 btn.onclick=()=>{box.hidden=!box.hidden;box.style.display=box.hidden?'none':'flex';if(!box.hidden)inp.focus()};
 async function ask(){const q=inp.value.trim();if(!q)return;inp.value='';msgs.innerHTML+='<p><strong>אתה:</strong> '+q.replace(/</g,'&lt;')+'</p>';const wait=document.createElement('p');wait.textContent='חושב...';msgs.appendChild(wait);msgs.scrollTop=msgs.scrollHeight;
